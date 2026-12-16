@@ -7,7 +7,7 @@
 export const site = {
   name: "Solubrix",
   tagline: "Solutions, built brick by brick.",
-  url: "https://solubrix.com", // [DOMAIN] confirm before launch
+  url: "https://solubrix.com",
   description:
     "Solubrix builds premium websites, management systems and AI employees for businesses, schools, clinics, law firms and government in Nigeria.",
   story:
@@ -19,9 +19,9 @@ export const site = {
     photo: null as string | null, // [PHOTO] e.g. "/team/matthew.jpg"
   },
   contact: {
-    whatsapp: "[WHATSAPP_NUMBER]", // digits only, e.g. "2348012345678"
-    phone: "[PHONE_NUMBER]", // display format, e.g. "+234 801 234 5678"
-    email: "[EMAIL]", // e.g. "hello@solubrix.com"
+    whatsapp: "2348063856120", // digits only, international format
+    phone: "+234 806 385 6120", // display format
+    email: "info@solubrix.com",
     address: "[OFFICE_ADDRESS], Abuja",
     hours: "Mon–Fri, 8am–6pm WAT",
   },
@@ -55,4 +55,5 @@ export const nav = [
   { label: "Pricing", href: "/pricing" },
   { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ] as const;

@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { site } from "@/content/site";
 import { quoteSchema, type QuoteInput } from "@/lib/validations";
 
 export type QuoteResult =
@@ -59,12 +60,13 @@ export async function submitQuote(input: QuoteInput): Promise<QuoteResult> {
   ];
 
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
-  const from = process.env.CONTACT_FROM_EMAIL || "Solubrix website <onboarding@resend.dev>";
+  // Quote requests go to the official inbox; CONTACT_TO_EMAIL can override it (e.g. for testing).
+  const to = process.env.CONTACT_TO_EMAIL || site.contact.email;
+  const from = process.env.CONTACT_FROM_EMAIL || "Solubrix Website <website@solubrix.com>";
 
-  if (!apiKey || !to) {
+  if (!apiKey) {
     // Not configured yet (e.g. local dev): log so nothing is lost, and still confirm to the visitor.
-    console.warn("[quote] RESEND_API_KEY or CONTACT_TO_EMAIL not set. Submission:", Object.fromEntries(rows));
+    console.warn("[quote] RESEND_API_KEY not set. Submission:", Object.fromEntries(rows));
     return { ok: true };
   }
 

@@ -14,6 +14,16 @@ import { supportLabel } from "@/lib/terms";
 import { whatsappHref } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
+const ogImage = [
+  {
+    url: "/opengraph-image.jpg",
+    width: 1200,
+    height: 630,
+    type: "image/jpeg",
+    alt: "Solubrix: Solutions, built brick by brick. Websites, management systems and AI employees.",
+  },
+];
+
 export function generateStaticParams() {
   return solutions.map((s) => ({ slug: s.slug }));
 }
@@ -27,7 +37,9 @@ export async function generateMetadata({ params }: PageProps<"/solutions/[slug]"
     description: `${s.headline} ${s.sub}`,
     keywords: s.keywords,
     alternates: { canonical: `/solutions/${s.slug}` },
-    openGraph: { title: `${s.name} | Solubrix`, description: s.outcome, url: `/solutions/${s.slug}` },
+    // Setting openGraph here replaces the root one, so the site image must be named again.
+    openGraph: { title: `${s.name} | Solubrix`, description: s.outcome, url: `/solutions/${s.slug}`, images: ogImage },
+    twitter: { card: "summary_large_image", images: ogImage },
   };
 }
 

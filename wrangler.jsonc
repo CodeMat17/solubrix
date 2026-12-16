@@ -2,6 +2,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "solubrix",
   "main": ".open-next/worker.js",
+  // Keep variables set in the Cloudflare dashboard (e.g. CONTACT_TO_EMAIL) on deploy.
+  // Without this, each deploy deletes plain-text vars that aren't listed in this file.
+  "keep_vars": true,
   "compatibility_date": "2026-12-01",
   "compatibility_flags": [
     // Node.js APIs used by the Next.js server runtime
