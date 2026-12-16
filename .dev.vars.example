@@ -1,0 +1,3 @@
+# Copy to .dev.vars for `yarn preview` (local Workers runtime).
+# Selects which Next.js .env files are loaded under wrangler.
+NEXTJS_ENV=development

@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "solubrix",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    // Node.js APIs used by the Next.js server runtime
+    "nodejs_compat",
+    // Block fetches to private IPs from the worker
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // Lets the worker call itself (cache revalidation). Must match "name".
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "solubrix"
+    }
+  ],
+  "images": {
+    // next/image optimization through Cloudflare Images
+    "binding": "IMAGES"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

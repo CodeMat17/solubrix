@@ -1,26 +1,439 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--border);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-success: var(--success);
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-2xl: 2.25rem;
+
+  --ease-out-brick: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #faf8f2;
+  --foreground: #0e2a20;
+  --card: #ffffff;
+  --muted: #eef2ee;
+  --muted-foreground: #4b5e55;
+  --primary: #0e2a20;
+  --primary-foreground: #f7f3e8;
+  --accent: #8a6410; /* deep gold, darkened from #B7861A so small text passes AA on ivory */
+  --accent-bright: #b7861a;
+  --accent-soft: #f7e7b8;
+  --border: #dce3de;
+  --border-strong: #c3cec7;
+  --ring: #b7861a;
+  --destructive: #c8323a;
+  --success: #1f7a4d;
+  /* the "ink" surface: an always-dark evergreen panel used for contrast moments */
+  --ink: #0e2a20;
+  --ink-foreground: #f7f3e8;
+  --shadow-soft: 0 20px 50px -20px rgb(14 42 32 / 0.25);
+  --radius: 1.25rem;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0b1f18;
+  --foreground: #f7f3e8;
+  --card: #11291f;
+  --muted: #163326;
+  --muted-foreground: #b9cbbf;
+  --primary: #f2c14e;
+  --primary-foreground: #0e2a20;
+  --accent: #f2c14e;
+  --accent-bright: #f2c14e;
+  --accent-soft: #3a3218;
+  --border: #24453a;
+  --border-strong: #2f5749;
+  --ring: #f2c14e;
+  --destructive: #f0646a;
+  --success: #5fd39a;
+  --ink: #071510;
+  --ink-foreground: #f7f3e8;
+  --shadow-soft: 0 0 0 1px var(--border);
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+  html {
+    @apply font-sans;
+    /* In-page jumps (and focus scrolling) land below the sticky header. */
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "kern", "liga";
+  }
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--foreground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
 }
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  /* Type scale from the brand spec (mobile → desktop) */
+  .text-display {
+    font-weight: 900;
+    font-size: clamp(2.5rem, 1.6rem + 4.2vw, 4.75rem);
+    line-height: 1.03;
+    letter-spacing: -0.03em;
+  }
+  .text-h2 {
+    font-weight: 900;
+    font-size: clamp(1.875rem, 1.3rem + 2.4vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+  .text-h3 {
+    font-weight: 800;
+    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+  }
+  .text-lead {
+    font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+    line-height: 1.6;
+  }
+  .text-eyebrow {
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .text-meta {
+    font-size: 0.75rem;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted-foreground);
+  }
+  .prose-measure {
+    max-width: 68ch;
+  }
+
+  /* Signature motif: hairline brick courses (offset rows). */
+  .brick-grid {
+    /* Offset brick courses drawn as a mask, so the line colour follows the theme tokens. */
+    background-color: color-mix(in srgb, var(--border) 90%, transparent);
+    -webkit-mask-image:
+      url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2796%27 height=%2780%27%3E%3Cpath d=%27M0 .5H96M0 40.5H96M.5 0V40M48.5 40V80%27 stroke=%27%23000%27 fill=%27none%27/%3E%3C/svg%3E"),
+      radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 75%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2796%27 height=%2780%27%3E%3Cpath d=%27M0 .5H96M0 40.5H96M.5 0V40M48.5 40V80%27 stroke=%27%23000%27 fill=%27none%27/%3E%3C/svg%3E"),
+      radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 75%);
+    mask-repeat: repeat, no-repeat;
+    -webkit-mask-repeat: repeat, no-repeat;
+    mask-size: 96px 80px, 100% 100%;
+    -webkit-mask-size: 96px 80px, 100% 100%;
+    mask-composite: intersect;
+  }
+
+  .hairline-x {
+    background-image: linear-gradient(to right, transparent, var(--border) 12%, var(--border) 88%, transparent);
+    height: 1px;
+  }
+
+  .surface-card {
+    @apply rounded-xl border bg-card;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.45s var(--ease-out-brick);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/*
+ * Motion runs in CSS, so nothing waits for JavaScript before it can paint:
+ * - [data-reveal]: 24px rise + focus-in, driven by scroll position (scroll-driven animations).
+ *   Browsers without them simply show the content.
+ * - Hero headline and product scene: short keyframe entrances on load.
+ * Reduced motion: none of this runs.
+ */
+/*
+ * Reveals rise and come into focus instead of fading from transparent, so text that is
+ * mid-reveal (for example, straddling the fold on load) never drops below its contrast ratio.
+ */
+@keyframes reveal-rise {
+  from {
+    translate: 0 24px;
+    filter: blur(6px);
+  }
+}
+@keyframes reveal-fade {
+  from {
+    filter: blur(6px);
+  }
+}
+@keyframes word-rise {
+  from {
+    translate: 0 108%;
+  }
+}
+@keyframes scene-rise {
+  from {
+    opacity: 0;
+    translate: 0 48px;
+  }
+}
+@keyframes brick-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    scale: 0.97;
+  }
+}
+@keyframes phone-in {
+  from {
+    opacity: 0;
+    translate: 0 80px;
+    rotate: 4deg;
+  }
+}
+@keyframes chat-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+@keyframes phone-drift {
+  to {
+    translate: 0 -10%;
+  }
+}
+@keyframes word-light {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Headline words sit in clipping masks; padding keeps descenders (g, p) visible. */
+.word-mask {
+  display: inline-block;
+  overflow: clip;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  vertical-align: top;
+}
+.word-mask > span {
+  display: inline-block;
+}
+
+/* Manifesto words: dimmed until read. 0.52 keeps large-text contrast above 3:1 in both themes. */
+.manifesto-word {
+  opacity: 0.52;
+}
+@supports not (animation-timeline: view()) {
+  .manifesto-word {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .word-mask > span {
+    animation: word-rise 0.6s var(--ease-out-brick) both;
+    animation-delay: calc(60ms + var(--i, 0) * 28ms);
+  }
+
+  [data-hero-visual] [data-laptop] {
+    animation: scene-rise 0.9s var(--ease-out-brick) 0.15s both;
+  }
+  [data-hero-visual] [data-laptop] [data-brick] {
+    animation: brick-in 0.55s var(--ease-out-brick) both;
+    animation-delay: 0.45s;
+    animation-delay: calc(0.4s + sibling-index() * 60ms);
+  }
+  [data-hero-visual] [data-phone] {
+    animation: phone-in 0.85s var(--ease-out-brick) 0.6s both;
+  }
+  [data-hero-visual] [data-chat] {
+    animation: chat-in 0.4s var(--ease-out-brick) both;
+    animation-delay: 1s;
+    animation-delay: calc(0.85s + sibling-index() * 90ms);
+  }
+
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    [data-reveal="fade"] {
+      animation-name: reveal-fade;
+    }
+
+    .manifesto {
+      view-timeline: --manifesto block;
+    }
+    .manifesto-word {
+      animation: word-light linear both;
+      animation-timeline: --manifesto;
+      /* Each word lights up in turn while the paragraph crosses the middle of the screen. */
+      animation-range: cover calc(30% + var(--p) * 30%) cover calc(32% + var(--p) * 30%);
+    }
+
+    @media (min-width: 1024px) {
+      [data-phone-drift] {
+        animation: phone-drift linear both;
+        animation-timeline: view();
+        animation-range: cover 40% cover 100%;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manifesto-word {
+    opacity: 1;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Product screens: drawn at a fixed design size and scaled to their frame in pure CSS. */
+.screen-scaler {
+  container-type: inline-size;
+}
+.screen-scaler > [data-screen] {
+  transform-origin: top left;
+  transform: scale(calc(100cqw / var(--screen-w)));
+}
+/* Browsers without typed CSS arithmetic: hidden until the script has measured. */
+@supports not (scale: calc(1px / 1px)) {
+  .screen-scaler > [data-screen]:not([data-scaled]) {
+    opacity: 0;
+  }
+}
+
+/* Process bricks start hidden; GSAP lays them course by course. */
+html.js [data-stack] [data-course] {
+  opacity: 0;
+}
+
+/* FAQ: native <details>, animated open where the browser can interpolate to auto height. */
+.faq-item::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.35s var(--ease-out-brick),
+    content-visibility 0.35s allow-discrete;
+}
+.faq-item[open]::details-content {
+  block-size: auto;
+}
+@supports (interpolate-size: allow-keywords) {
+  .faq-list {
+    interpolate-size: allow-keywords;
+  }
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item[open] .faq-icon {
+  rotate: 45deg;
+}
+
+/* Outcomes toggle: the new line rises in when the visitor switches. */
+@keyframes outcome-swap {
+  from {
+    opacity: 0;
+    translate: 0 var(--dy, 18px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .outcome-swap {
+    animation: outcome-swap 0.45s var(--ease-out-brick) both;
+  }
+}
+
