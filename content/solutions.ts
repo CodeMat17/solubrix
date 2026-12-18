@@ -8,7 +8,8 @@ export type ScreenKey =
   | "staff-registry"
   | "ai-chat"
   | "website"
-  | "members-ledger";
+  | "members-ledger"
+  | "mobile-app";
 
 export type Moment = { time: string; text: string };
 
@@ -321,6 +322,49 @@ export const solutions: Solution[] = [
       { q: "Can it grow later?", a: "Yes. We build in modules, so you can add payroll, inventory or member apps when you need them." },
     ],
     keywords: ["cooperative management software Nigeria", "custom software Abuja"],
+  },
+  {
+    slug: "mobile-apps",
+    name: "Mobile app development",
+    short: "Mobile apps",
+    sector: "Businesses, platforms & institutions",
+    outcome: "Your own app on your customers' and staff's phones, Android and iPhone, wired to your systems.",
+    headline: "Your customers live on their phones. Your business should too.",
+    sub: "Android and iPhone apps for your customers, members or field staff: ordering, bookings, payments, tracking and self-service, connected to the same systems and AI agents that run your back office.",
+    primaryScreen: "mobile-app",
+    screens: [
+      { key: "mobile-app", caption: "Your brand on their home screen: track, pay and reorder in a few taps.", device: "phone" },
+      { key: "records-dashboard", caption: "Every order, payment and sign-up from the app lands in your dashboard, live.", device: "laptop" },
+      { key: "ai-chat", caption: "Updates and receipts reach customers by themselves, in the app and on WhatsApp.", device: "phone" },
+    ],
+    without: [
+      { time: "8am", text: "Customers call to ask where their order is. Your staff call the rider, then call them back." },
+      { time: "12pm", text: "Field staff send updates as WhatsApp voice notes. Someone types them into a spreadsheet later." },
+      { time: "6pm", text: "Your best customers reorder by scrolling back through old chats to find your account number." },
+      { time: "11pm", text: "A competitor's app sends a discount at the right moment. Your customer taps it." },
+    ],
+    with: [
+      { time: "8am", text: "Customers open your app and see exactly where their order is. Nobody needs to call." },
+      { time: "12pm", text: "Field staff log visits, photos and payments in the app, even offline. The office sees them instantly." },
+      { time: "6pm", text: "Reordering is two taps and a saved card. Payment is confirmed before they put the phone down." },
+      { time: "11pm", text: "Your app sends the right offer to the right customer, from your own data." },
+    ],
+    outcomes: [
+      "Your brand on the home screen, on Android and iPhone",
+      "Orders, bookings and payments in a few taps",
+      "Push notifications you control",
+      "Field staff apps that work offline and sync later",
+      "Connected to your systems, payments and AI agents",
+      "Published to the Play Store and App Store for you",
+    ],
+    plan: "run-smarter",
+    faqs: [
+      { q: "Do we get both an Android and an iPhone app?", a: "Yes. We build one codebase that ships to both, so you get two apps without paying for two builds." },
+      { q: "Do you handle the Play Store and App Store?", a: "Yes. We prepare the listings, screenshots and privacy details and publish the app under your own developer accounts, so you own it." },
+      { q: "Will it work on cheaper phones and slow networks?", a: "Yes. We test on everyday Android phones, keep the app small and let key screens work offline, syncing when the connection returns." },
+      { q: "How much does a mobile app cost?", a: "Apps get a fixed quote in Naira after a free discovery session. Most start from the Run Smarter plan and grow from there." },
+    ],
+    keywords: ["mobile app development Nigeria", "mobile app developer Abuja", "Android and iOS app development Nigeria"],
   },
   {
     slug: "websites",

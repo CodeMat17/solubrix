@@ -9,7 +9,7 @@ export const site = {
   tagline: "Solutions, built brick by brick.",
   url: "https://solubrix.com",
   description:
-    "Solubrix builds AI agents, workflow automation, integrations and management systems for businesses, schools, clinics, law firms and government in Nigeria, with premium websites to front them.",
+    "Solubrix builds AI agents, workflow automation, integrations, management systems and mobile apps for businesses, schools, clinics, law firms and government in Nigeria, with premium websites to front them.",
   story:
     "Solubrix started with a simple idea: solutions should be built, not bolted on. Brick by brick, we turn the daily chaos of running an organisation into systems that just work.",
   founder: {

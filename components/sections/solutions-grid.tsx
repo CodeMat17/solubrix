@@ -1,12 +1,12 @@
 import Link from "next/link";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
-import { ScreenThumb } from "@/components/screens/screen";
+import { phoneScreens, ScreenThumb } from "@/components/screens/screen";
 import { Section, SectionHead } from "@/components/site/section";
 import { solutions } from "@/content/solutions";
 import { cn } from "@/lib/utils";
 
-// Bento rhythm on desktop: [wide, narrow] [n, n, n] [n, n, n]
-const spans = ["lg:col-span-2", "", "", "", "", "", "", ""];
+// Bento rhythm on desktop: [wide, n] [n, n, n] [n, wide] [wide, n]
+const spans = ["lg:col-span-2", "", "", "", "", "", "lg:col-span-2", "lg:col-span-2", ""];
 
 const spotlightStyle = {
   "--spotlight-card-surface": "var(--card)",
@@ -23,7 +23,7 @@ export function SolutionsGrid({ withHead = true }: { withHead?: boolean }) {
         <SectionHead
           index="03"
           label="What we build"
-          title="The AI, automation and systems that run your work. A premium website out front."
+          title="The AI, automation, systems and mobile apps that run your work. A premium website out front."
           intro="Every solution is built around a result you can see in your first month, not a list of features."
         />
       )}
@@ -62,14 +62,14 @@ export function SolutionsGrid({ withHead = true }: { withHead?: boolean }) {
                   <div
                     className={cn(
                       "mt-auto pl-7 transition-transform duration-700 ease-out-brick group-hover:-translate-y-1.5 sm:pl-8",
-                      s.primaryScreen === "ai-chat" && "flex justify-center pl-0 sm:pl-0",
+                      phoneScreens.has(s.primaryScreen) && "flex justify-center pl-0 sm:pl-0",
                     )}
                   >
                     <ScreenThumb
                       screen={s.primaryScreen}
                       className={cn(
                         "max-h-[230px]",
-                        s.primaryScreen === "ai-chat" ? "w-[58%] max-w-[230px]" : wide ? "w-full" : "w-[135%]",
+                        phoneScreens.has(s.primaryScreen) ? "w-[58%] max-w-[230px]" : wide ? "w-full" : "w-[135%]",
                       )}
                     />
                   </div>

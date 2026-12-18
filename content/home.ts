@@ -5,7 +5,7 @@ export const hero = {
     src: "/images/hero-team.jpg",
     alt: "Three colleagues gathered around a laptop, smiling at what's on the screen",
   },
-  sub: "Solubrix builds AI agents, workflow automation and management systems that connect your work in one place, so you can find anything in seconds, stop retyping data and serve customers around the clock. Then we put a premium website in front of it.",
+  sub: "Solubrix builds AI agents, workflow automation, management systems and mobile apps that connect your work in one place, so you can find anything in seconds, stop retyping data and serve customers around the clock. Then we put a premium website in front of it.",
 };
 
 export const problems = [

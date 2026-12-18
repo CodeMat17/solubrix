@@ -123,7 +123,7 @@ export function Header() {
           <div className="col-span-3 border-r pr-8">
             <p className="text-eyebrow">Solutions</p>
             <p className="mt-3 text-[1.35rem] leading-snug font-black tracking-tight">
-              The AI, automation and systems that run your work. A premium website out front.
+              The AI, automation, systems and mobile apps that run your work. A premium website out front.
             </p>
             <Link
               href="/solutions"

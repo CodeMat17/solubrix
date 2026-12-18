@@ -4,6 +4,7 @@ import { Device } from "@/components/frames/device";
 import { AiChat } from "./ai-chat";
 import { CaseTracker } from "./case-tracker";
 import { MembersLedger } from "./members-ledger";
+import { MobileApp } from "./mobile-app";
 import { PatientRecord } from "./patient-record";
 import { RecordsDashboard } from "./records-dashboard";
 import { SchoolResults } from "./school-results";
@@ -20,7 +21,11 @@ const screens: Record<ScreenKey, { el: () => React.ReactNode; label: string }> =
   "ai-chat": { el: AiChat, label: "AI assistant answering a customer on WhatsApp late at night" },
   website: { el: WebsiteMock, label: "A premium business website designed by Solubrix" },
   "members-ledger": { el: MembersLedger, label: "Cooperative ledger with savings and loan balances" },
+  "mobile-app": { el: MobileApp, label: "A branded customer mobile app with live delivery tracking and a wallet" },
 };
+
+/** Screens designed for a phone (360×760) rather than a laptop or browser (1100×688). */
+export const phoneScreens: ReadonlySet<ScreenKey> = new Set<ScreenKey>(["ai-chat", "mobile-app"]);
 
 /** Fictional client addresses shown in the browser bar. */
 const urls: Partial<Record<ScreenKey, string>> = {
@@ -100,7 +105,7 @@ function ScreenImage({
  */
 export function ScreenThumb({ screen, className }: { screen: ScreenKey; className?: string }) {
   const { label } = screens[screen];
-  const phone = screen === "ai-chat";
+  const phone = phoneScreens.has(screen);
   const width = phone ? 360 : 1100;
   const height = phone ? 760 : 688;
   const sizes = phone ? "230px" : "(min-width: 1024px) 560px, 90vw";

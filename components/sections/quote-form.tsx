@@ -25,6 +25,7 @@ const solutionToSector: Record<string, (typeof sectorOptions)[number]> = {
   websites: "Business / SME",
   "ai-agents": "Business / SME",
   automation: "Business / SME",
+  "mobile-apps": "Business / SME",
 };
 
 const planToBudget: Record<string, (typeof budgetOptions)[number]> = {

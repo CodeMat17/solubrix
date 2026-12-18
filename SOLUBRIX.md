@@ -41,7 +41,8 @@ Order of offerings, everywhere on the site (nav, solutions grid, footer, meta te
 2. **Workflow automation & integrations**: connect payments (Paystack, Flutterwave), bank alerts, WhatsApp, SMS, email, spreadsheets and accounting software; automate receipts, reminders and approvals; live dashboards on top.
 3. **Sector management systems**: government, schools, clinics, law firms.
 4. **Custom software & platforms**: cooperatives, associations, logistics, portals and apps.
-5. **Premium website development**: last, framed as the fast, premium front door wired to the systems behind it.
+5. **Mobile app development**: Android and iPhone apps for customers, members and field staff (ordering, bookings, payments, tracking, offline field work), wired to the same systems and AI agents.
+6. **Premium website development**: last, framed as the fast, premium front door wired to the systems behind it.
 
 Wording rules:
 - Say **"AI agents"**, never "AI employee(s)", in names, titles, pricing and SEO text. Always "AI agents", never a bare "agents" (in Nigeria that reads as POS or sales agents). The "staff member who never sleeps" line stays as the plain-language metaphor in story copy.
@@ -203,6 +204,7 @@ Motion must never cost page-load JavaScript. The rule: **CSS by default; GSAP on
 /solutions/clinics        Clinic & hospital management
 /solutions/law-firms      Law firm management
 /solutions/custom         Custom software & platforms (cooperatives, associations, logistics…)
+/solutions/mobile-apps    Mobile app development (Android & iPhone)
 /solutions/websites       Premium website development
                           (/solutions/ai-employee permanently redirects to /solutions/ai-agents)
 /pricing                  Plans
@@ -231,7 +233,7 @@ Motion must never cost page-load JavaScript. The rule: **CSS by default; GSAP on
 **1. Hero**
 - Eyebrow: *For businesses, schools, clinics, law firms & government*
 - H1: **Stop running your organisation on paper, phone calls and guesswork.**
-- Sub: *Solubrix builds AI agents, workflow automation and management systems that connect your work in one place, so you can find anything in seconds, stop retyping data and serve customers around the clock. Then we put a premium website in front of it.*
+- Sub: *Solubrix builds AI agents, workflow automation, management systems and mobile apps that connect your work in one place, so you can find anything in seconds, stop retyping data and serve customers around the clock. Then we put a premium website in front of it.*
 - CTAs: **Get a quote** (primary) · **See pricing** (ghost)
 - Visual: real product screens (see §8): laptop dashboard + phone AI chat, assembling brick by brick.
 - Trust line under CTAs: `[e.g. "Trusted by teams in Abuja, Lagos & Enugu"]`. Only if true.
@@ -248,7 +250,7 @@ Motion must never cost page-load JavaScript. The rule: **CSS by default; GSAP on
 - Live reports **on your phone**
 - Entered **once**, and every system updates itself
 
-**4. Solutions grid**: 8 cards, in the §1.5 order (AI agents, workflow automation, government, schools, clinics, law firms, custom, websites). Heading: *"The AI, automation and systems that run your work. A premium website out front."* Each card = one outcome sentence + small product screen thumbnail + "See how →". No feature lists here.
+**4. Solutions grid**: 9 cards, in the §1.5 order (AI agents, workflow automation, government, schools, clinics, law firms, custom, mobile apps, websites). Heading: *"The AI, automation, systems and mobile apps that run your work. A premium website out front."* Each card = one outcome sentence + small product screen thumbnail + "See how →". No feature lists here.
 
 **5. How we build (brick by brick)**: 4 steps with a brick-stacking animation (lazy GSAP):
 1. **Listen:** we sit with your team and map the workflow: every hand-off, every retyped figure.
@@ -274,6 +276,7 @@ Motion must never cost page-load JavaScript. The rule: **CSS by default; GSAP on
    - AI agents: *"Your best staff member never sleeps, never forgets, never keeps customers waiting."*
    - Workflow automation: *"Your staff shouldn't be the cable between your systems."*
    - Government: *"Every staff file, minute and signature: found in seconds, tracked forever."*
+   - Mobile apps: *"Your customers live on their phones. Your business should too."*
    - Websites: *"Your website is your first impression. Make it the best one in your industry."*
 2. "A day without Solubrix" vs "A day with Solubrix": two-column story timeline (8am, 12pm, 6pm, 11pm).
 3. Real product screens for that sector (2–4), with short outcome captions.
@@ -379,7 +382,7 @@ solubrix/
 │  ├─ layout/ (header, footer, mobile-nav, mobile-menu, theme-toggle, campaign-banner, whatsapp-fab, visit-tracker)
 │  ├─ sections/ (hero, problems, outcomes, solutions-grid, process, pricing, faq, cta-band, quote-form, …)
 │  ├─ frames/ (laptop-frame, phone-frame, browser-frame)
-│  ├─ screens/ (records-dashboard, school-results, patient-record, case-tracker, staff-registry, members-ledger, ai-chat, website-mock)
+│  ├─ screens/ (records-dashboard, school-results, patient-record, case-tracker, staff-registry, members-ledger, ai-chat, mobile-app, website-mock)
 │  ├─ motion/ (use-lazy-gsap, smooth-scroll, split-words)
 │  └─ react-bits/                 # vendored React Bits components
 ├─ content/ (site.ts, home.ts, solutions.ts, pricing.ts, faqs.ts, work.ts, campaign.ts)
@@ -401,7 +404,7 @@ All copy lives in `content/*.ts` so text changes never touch components.
 - Per-page `generateMetadata`, canonical URLs, Open Graph + Twitter cards (static OG image in brand colours; update it when the positioning changes).
 - `/llms.txt` summarises the site for AI assistants and answer engines, generated from `content/`.
 - JSON-LD: `Organization`, `LocalBusiness` (Abuja), `Service` per solution, `FAQPage`, `Offer` for plans.
-- Target phrases: "AI agents for business Nigeria", "AI WhatsApp assistant for business", "workflow automation Nigeria", "Paystack integration Nigeria", "school management software Nigeria", "clinic management system Nigeria", "law firm software Nigeria", "premium website development Abuja".
+- Target phrases: "AI agents for business Nigeria", "AI WhatsApp assistant for business", "workflow automation Nigeria", "Paystack integration Nigeria", "school management software Nigeria", "clinic management system Nigeria", "law firm software Nigeria", "mobile app development Nigeria", "premium website development Abuja".
 
 **Performance (budgets)**
 - Target **100** on mobile Lighthouse for Performance, Accessibility, Best Practices and SEO; never below 95.

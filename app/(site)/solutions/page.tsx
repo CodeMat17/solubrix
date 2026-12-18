@@ -6,7 +6,7 @@ import { PageHero } from "@/components/site/page-hero";
 export const metadata: Metadata = {
   title: "Solutions",
   description:
-    "AI agents and assistants, workflow automation and integrations, school, clinic, law firm and government systems, custom software and premium websites, built in Abuja for Nigerian organisations.",
+    "AI agents and assistants, workflow automation and integrations, school, clinic, law firm and government systems, custom software, Android and iPhone apps, and premium websites, built in Abuja for Nigerian organisations.",
   alternates: { canonical: "/solutions" },
 };
 

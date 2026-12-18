@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/sections/cta-band";
 import { WorkGrid } from "@/components/sections/work-grid";
-import { Screen } from "@/components/screens/screen";
+import { phoneScreens, Screen } from "@/components/screens/screen";
 import { ButtonLink, Arrow } from "@/components/site/button-link";
 import { PageHero } from "@/components/site/page-hero";
 import { Section } from "@/components/site/section";
@@ -10,7 +10,7 @@ import type { ScreenKey } from "@/content/solutions";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Management systems, AI and workflow automation Solubrix has built for schools, clinics, law firms, government and businesses.",
+  description: "Management systems, AI, workflow automation and mobile apps Solubrix has built for schools, clinics, law firms, government and businesses.",
   alternates: { canonical: "/work" },
 };
 
@@ -21,6 +21,7 @@ const gallery: { key: ScreenKey; label: string; sector: string }[] = [
   { key: "case-tracker", label: "Court diary & matters", sector: "Legal" },
   { key: "members-ledger", label: "Members, savings & loans", sector: "Cooperatives" },
   { key: "records-dashboard", label: "Workflow automation & live dashboards", sector: "Business" },
+  { key: "mobile-app", label: "Customer & field staff mobile apps", sector: "Mobile" },
   { key: "website", label: "Premium business website", sector: "Business" },
 ];
 
@@ -47,7 +48,11 @@ export default function WorkPage() {
             {gallery.map((g, i) => (
               <li key={g.key} data-reveal className={i % 2 === 1 ? "md:translate-y-20" : undefined}>
                 <div className="overflow-hidden rounded-xl border bg-muted p-6 sm:p-10">
-                  <Screen screen={g.key} device={g.key === "website" ? "browser" : "laptop"} eager={i === 0} />
+                  {phoneScreens.has(g.key) ? (
+                    <Screen screen={g.key} device="phone" className="mx-auto w-[46%] max-w-[260px]" />
+                  ) : (
+                    <Screen screen={g.key} device={g.key === "website" ? "browser" : "laptop"} eager={i === 0} />
+                  )}
                 </div>
                 <p className="text-meta mt-5">{g.sector}</p>
                 <p className="text-h3 mt-2">{g.label}</p>
