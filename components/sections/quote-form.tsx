@@ -9,6 +9,7 @@ import { buttonStyles, Arrow } from "@/components/site/button-link";
 import { plans } from "@/content/pricing";
 import { getSolution } from "@/content/solutions";
 import { budgetOptions, contactOptions, quoteSchema, sectorOptions, type QuoteInput } from "@/lib/validations";
+import { visitSummary } from "@/lib/visit";
 import { whatsappHref } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
@@ -22,7 +23,8 @@ const solutionToSector: Record<string, (typeof sectorOptions)[number]> = {
   government: "Government MDA or agency",
   custom: "Association or cooperative",
   websites: "Business / SME",
-  "ai-employee": "Business / SME",
+  "ai-agents": "Business / SME",
+  automation: "Business / SME",
 };
 
 const planToBudget: Record<string, (typeof budgetOptions)[number]> = {
@@ -67,7 +69,9 @@ export function QuoteForm() {
   const onSubmit = (values: QuoteInput) => {
     setStatus(null);
     startTransition(async () => {
-      const res = await submitQuote(values);
+      // Source line for the email: how they found the site, the last page read, then any plan/solution notes.
+      const context = [visitSummary(), values.context].filter(Boolean).join(" · ").slice(0, 300);
+      const res = await submitQuote({ ...values, context });
       if (res.ok) {
         setStatus({ ok: true });
         return;
@@ -154,7 +158,7 @@ export function QuoteForm() {
           <textarea
             id="pain"
             rows={5}
-            placeholder="e.g. Results take us a week every term, and we can't tell who has paid fees."
+            placeholder="e.g. Results take us a week every term, and we retype every payment from the bank app into a spreadsheet."
             className={cn(field, "resize-y py-3 leading-relaxed")}
             {...register("pain")}
             {...a11y("pain")}

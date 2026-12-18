@@ -9,7 +9,7 @@ export function PricingTeaser() {
         index="05"
         label="Pricing"
         title="Clear prices in Naira. Agreed before we lay the first brick."
-        intro="Three ways to start. For most organisations, Run Smarter is the right first step: a website plus the system that runs your day."
+        intro="Three ways to start. For most organisations, Run Smarter is the right first step: the system that runs your day, with a premium website in front of it."
       />
       <div className="mt-14 md:mt-24">
         <PlanCards />

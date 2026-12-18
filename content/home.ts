@@ -5,7 +5,7 @@ export const hero = {
     src: "/images/hero-team.jpg",
     alt: "Three colleagues gathered around a laptop, smiling at what's on the screen",
   },
-  sub: "Solubrix builds premium websites, management systems and AI employees that keep everything in one place, so you can find anything in seconds and serve customers around the clock.",
+  sub: "Solubrix builds AI agents, workflow automation and management systems that connect your work in one place, so you can find anything in seconds, stop retyping data and serve customers around the clock. Then we put a premium website in front of it.",
 };
 
 export const problems = [
@@ -25,9 +25,9 @@ export const problems = [
     tag: "Reports",
   },
   {
-    title: "Your website looks older than your business.",
-    body: "So people trust your competitor instead.",
-    tag: "Image",
+    title: "Five apps, none of them talking.",
+    body: "So your staff retype the same figures into each one, and the errors multiply.",
+    tag: "Workflow",
   },
 ];
 
@@ -48,21 +48,21 @@ export const outcomes = [
     metric: "live",
   },
   {
-    before: "A website you avoid sending people to",
-    after: "A website that makes you look like the leader",
-    metric: "first",
+    before: "The same figures retyped into three different apps",
+    after: "Entered once, and every system updates itself",
+    metric: "once",
   },
 ];
 
 export const process = [
   {
     title: "Listen",
-    body: "We sit with your team, watch how work actually moves, and map the mess. No forms to fill. No jargon.",
+    body: "We sit with your team, watch how work actually moves, and map the workflow: every hand-off, every retyped figure. No forms to fill. No jargon.",
     detail: "Week 1",
   },
   {
     title: "Lay the foundation",
-    body: "Data, roles and security first. We decide who sees what, where it lives and how it's backed up.",
+    body: "Data, roles and security first. We decide who sees what, where it lives, how it's backed up and which steps the system should do by itself.",
     detail: "Week 1–2",
   },
   {

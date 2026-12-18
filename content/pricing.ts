@@ -29,9 +29,10 @@ export const plans: Plan[] = [
     promise: "Your whole operation on one screen.",
     bestFor: "Schools, clinics, firms and offices ready to stop chasing paper.",
     includes: [
-      "Everything in Get Online",
       "1 management system: school, clinic, law firm, staff or sales",
       "Staff logins & live reports",
+      "Workflow automation: receipts, reminders & approvals",
+      "Everything in Get Online",
     ],
     support: "[X months] support",
     featured: true,
@@ -43,9 +44,9 @@ export const plans: Plan[] = [
     promise: "Never miss a customer, even at midnight.",
     bestFor: "Teams that get questions and orders after closing time.",
     includes: [
-      "Everything in Run Smarter",
-      "AI employee on WhatsApp + your website",
+      "AI agent on WhatsApp + your website",
       "Setup & staff training",
+      "Everything in Run Smarter",
     ],
     support: "[X months] support",
   },
@@ -63,7 +64,11 @@ export const comparison: { feature: string; plans: Record<PlanId, boolean | stri
     plans: { "get-online": false, "run-smarter": true, "work-247": true },
   },
   { feature: "Staff logins & live reports", plans: { "get-online": false, "run-smarter": true, "work-247": true } },
-  { feature: "AI employee (WhatsApp + web)", plans: { "get-online": false, "run-smarter": false, "work-247": true } },
+  {
+    feature: "Workflow automation (receipts, reminders & approvals)",
+    plans: { "get-online": false, "run-smarter": true, "work-247": true },
+  },
+  { feature: "AI agent (WhatsApp + web)", plans: { "get-online": false, "run-smarter": false, "work-247": true } },
   { feature: "Setup & staff training", plans: { "get-online": false, "run-smarter": false, "work-247": true } },
   {
     feature: "Support period",

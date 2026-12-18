@@ -8,7 +8,7 @@ export function Outcomes() {
         index="02"
         label="After Solubrix"
         title="Same team. Same building. A completely different week."
-        intro="Flip the switch to see what changes when the work lives in one system instead of ten notebooks."
+        intro="Flip the switch to see what changes when the work lives in one system and the routine steps run themselves."
       />
       <div data-reveal className="mt-14 md:mt-20 md:pl-[25%]">
         <OutcomesToggle />

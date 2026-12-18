@@ -9,7 +9,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Solubrix = Solutions + Bricks. An Abuja software studio building websites, management systems and AI employees, brick by brick.",
+  description: "Solubrix = Solutions + Bricks. An Abuja software studio building AI agents, workflow automation and management systems, with premium websites on top, brick by brick.",
   alternates: { canonical: "/about" },
 };
 
@@ -27,7 +27,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About Solubrix"
         title="Solutions should be built, not bolted on."
-        lead="We're a software studio in Abuja. We build the websites, management systems and AI assistants that let Nigerian organisations stop running on paper, phone calls and guesswork."
+        lead="We're a software studio in Abuja. We build the AI agents, workflow automation and management systems that let Nigerian organisations stop running on paper, phone calls and guesswork, and the premium websites that sit in front of them."
       />
 
       <Section className="border-t">

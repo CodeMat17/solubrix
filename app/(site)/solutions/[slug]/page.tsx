@@ -20,7 +20,7 @@ const ogImage = [
     width: 1200,
     height: 630,
     type: "image/jpeg",
-    alt: "Solubrix: Solutions, built brick by brick. Websites, management systems and AI employees.",
+    alt: "Solubrix: Solutions, built brick by brick. AI agents, workflow automation, management systems and premium websites.",
   },
 ];
 

@@ -4,6 +4,12 @@ import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  async redirects() {
+    return [
+      // The AI solution used to live at /solutions/ai-employee.
+      { source: "/solutions/ai-employee", destination: "/solutions/ai-agents", permanent: true },
+    ];
+  },
   partialPrefetching: true,
   images: {
     // AVIF first: about half the size of WebP for photos.

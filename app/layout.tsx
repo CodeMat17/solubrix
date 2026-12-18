@@ -13,7 +13,7 @@ const nunito = Nunito({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Solubrix | Websites, management systems & AI employees in Nigeria",
+    default: "Solubrix | AI agents, workflow automation & management systems in Nigeria",
     template: "%s | Solubrix",
   },
   description: site.description,
@@ -49,13 +49,15 @@ const jsonLd = {
       logo: `${site.url}/icon.svg`,
       areaServed: { "@type": "Country", name: "Nigeria" },
       knowsAbout: [
-        "Website design and development",
+        "AI agents for customer service on WhatsApp",
+        "AI agents and document automation",
+        "Workflow automation and API integrations",
         "School management systems",
         "Clinic and hospital records systems",
         "Law firm case management",
         "Government records and staff management",
         "Cooperative society software",
-        "AI customer service assistants on WhatsApp",
+        "Premium website development",
       ],
       sameAs: site.socials.map((s) => s.href).filter((href) => !isPlaceholder(href)),
     },

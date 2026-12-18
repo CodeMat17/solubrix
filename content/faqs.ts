@@ -1,7 +1,11 @@
 export const faqs = [
   {
     q: "How long does a project take?",
-    a: "A website is usually live in two to three weeks. A management system takes four to eight weeks, depending on its size. You see a working demo every week, so there are no surprises.",
+    a: "A management system, AI agent or workflow automation project usually takes four to eight weeks, depending on its size. A website on its own is usually live in two to three weeks. You see a working demo every week, so there are no surprises.",
+  },
+  {
+    q: "Can you connect the software we already use?",
+    a: "Usually, yes. Workflow automation is a big part of what we do: we link your payments, bank alerts, WhatsApp, email, spreadsheets and accounting software so data moves between them without anyone retyping it. You keep the tools that work and we fill the gaps.",
   },
   {
     q: "Who hosts it, and what does that cost?",

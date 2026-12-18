@@ -5,8 +5,8 @@ import { Section, SectionHead } from "@/components/site/section";
 import { solutions } from "@/content/solutions";
 import { cn } from "@/lib/utils";
 
-// Bento rhythm on desktop: [wide, narrow] [n, n, n] [narrow, wide]
-const spans = ["lg:col-span-2", "", "", "", "", "", "lg:col-span-2"];
+// Bento rhythm on desktop: [wide, narrow] [n, n, n] [n, n, n]
+const spans = ["lg:col-span-2", "", "", "", "", "", "", ""];
 
 const spotlightStyle = {
   "--spotlight-card-surface": "var(--card)",
@@ -23,7 +23,7 @@ export function SolutionsGrid({ withHead = true }: { withHead?: boolean }) {
         <SectionHead
           index="03"
           label="What we build"
-          title="One partner for the website, the system and the assistant."
+          title="The AI, automation and systems that run your work. A premium website out front."
           intro="Every solution is built around a result you can see in your first month, not a list of features."
         />
       )}

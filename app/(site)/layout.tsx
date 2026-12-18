@@ -1,6 +1,7 @@
 import { CampaignBanner } from "@/components/layout/campaign-banner";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { VisitTracker } from "@/components/layout/visit-tracker";
 import { WhatsAppFab } from "@/components/layout/whatsapp-fab";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 
@@ -21,6 +22,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Footer />
       <WhatsAppFab />
       <SmoothScroll />
+      <VisitTracker />
     </>
   );
 }

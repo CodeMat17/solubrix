@@ -10,7 +10,7 @@ import type { ScreenKey } from "@/content/solutions";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Websites and management systems Solubrix has built for schools, clinics, law firms, government and businesses.",
+  description: "Management systems, AI and workflow automation Solubrix has built for schools, clinics, law firms, government and businesses.",
   alternates: { canonical: "/work" },
 };
 
@@ -20,6 +20,7 @@ const gallery: { key: ScreenKey; label: string; sector: string }[] = [
   { key: "patient-record", label: "Patient records", sector: "Health" },
   { key: "case-tracker", label: "Court diary & matters", sector: "Legal" },
   { key: "members-ledger", label: "Members, savings & loans", sector: "Cooperatives" },
+  { key: "records-dashboard", label: "Workflow automation & live dashboards", sector: "Business" },
   { key: "website", label: "Premium business website", sector: "Business" },
 ];
 

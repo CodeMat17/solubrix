@@ -33,7 +33,7 @@ export const quoteSchema = z.object({
       (v) => /^[+\d][\d\s()-]{6,}$/.test(v) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
       "Enter a valid phone number or email address.",
     ),
-  context: z.string().max(120).optional(),
+  context: z.string().max(300).optional(),
   // Honeypot: real people never see or fill this.
   website: z.string().max(0).optional(),
 });

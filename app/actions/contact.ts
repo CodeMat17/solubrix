@@ -55,7 +55,7 @@ export async function submitQuote(input: QuoteInput): Promise<QuoteResult> {
     ["Budget", data.budget],
     ["Preferred contact", data.preferred],
     ["Phone / email", data.reach],
-    ["Came from", data.context || "—"],
+    ["Source", data.context || "Unknown"],
     ["What's hurting most", data.pain],
   ];
 

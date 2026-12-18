@@ -21,7 +21,7 @@ export function GET() {
 
 > ${site.description}
 
-${site.name} is a software studio based in Abuja, Nigeria, founded by ${site.founder.name} (${site.founder.bio.replace(/\.$/, "")}). It builds websites, management systems (records, results, patients, cases, staff, members) and AI assistants that answer customers on WhatsApp day and night. Prices are fixed and agreed before work starts.
+${site.name} is a software studio based in Abuja, Nigeria, founded by ${site.founder.name} (${site.founder.bio.replace(/\.$/, "")}). It builds AI agents that answer customers on WhatsApp day and night and process documents, workflow automation and integrations that connect payments, banks and business software, and management systems (records, results, patients, cases, staff, members). Premium website development sits on top of that work. Prices are fixed and agreed before work starts.
 
 ## Solutions
 
